@@ -42,3 +42,8 @@ print("\nFormatted departures:", format_departure(departures[0], show_minutes=Fa
 
 for key, value in departures[0].items():
     print(key, value)
+
+for d in departures:
+    for key, value in d.items():
+        print(key, value)
+    print("----")
