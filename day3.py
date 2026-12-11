@@ -34,7 +34,7 @@ fleet = dict[int, Bus](
         3: Bus(bus_id=3, line="C", capacity=30),
     }
 )
-fleet[1].board_pasengers(54)
+#fleet[1].board_pasengers(54)
 
 
 def get_bus(fleet: dict[int, Bus], bus_id: int) -> Bus | None:
