@@ -1,7 +1,7 @@
 from dataclasses import dataclass, field
 
 
-class BusNotFoundException(Exception):
+class BusNotFoundError(Exception):
     def __init__(self, bus_id):
         super().__init__(f"Bus with ID {bus_id} not found.")
         self.bus_id = bus_id
@@ -27,19 +27,18 @@ class Bus:
         self.passengers += count
 
 
-fleet = dict[int, Bus](
-    {
-        1: Bus(bus_id=1, line="A", capacity=50),
-        2: Bus(bus_id=2, line="B", capacity=40),
-        3: Bus(bus_id=3, line="C", capacity=30),
-    }
-)
-#fleet[1].board_pasengers(54)
+fleet: dict[int, Bus] = {
+    1: Bus(bus_id=1, line="A", capacity=50),
+    2: Bus(bus_id=2, line="B", capacity=40),
+    3: Bus(bus_id=3, line="C", capacity=30),
+}
+
+# fleet[1].board_pasengers(54)
 
 
 def get_bus(fleet: dict[int, Bus], bus_id: int) -> Bus | None:
     if fleet.get(bus_id) is None:
-        raise BusNotFoundException(bus_id)
+        raise BusNotFoundError(bus_id)
     return fleet.get(bus_id)
 
 
@@ -51,5 +50,5 @@ bus.board_pasengers(30)
 
 try:
     bus = get_bus(fleet, 4)
-except BusNotFoundException as e:
+except BusNotFoundError as e:
     print(e)
