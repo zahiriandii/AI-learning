@@ -89,7 +89,7 @@ async def fetch_occuopancy_sequantially() -> None:
         try:
             print(await fetch_occupancy(bus_id))
         except ConnectionError as e:
-            print(f"Error,", e)
+            print("Error", e)
     print(f"Concurrent fetch took {time.perf_counter() - start:.2f} seconds")
 
 
