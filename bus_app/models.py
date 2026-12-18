@@ -1,4 +1,5 @@
 from dataclasses import dataclass, field
+from pydantic import BaseModel, Field
 
 
 @dataclass
@@ -9,17 +10,15 @@ class Bus:
     seats: list[int] = field(default_factory=list)
 
 
-@dataclass(frozen=True)
-class BusCreateUpdateDTO:
-    bus_name: str
-    plate_number: str
+class BusCreateUpdateDTO(BaseModel):
+    bus_name: str = Field(min_length=1, max_length=50)
+    plate_number: str = Field(min_length=1, max_length=50)
 
 
-@dataclass(frozen=True)
-class BusResponseDTO:
+class BusResponseDTO(BaseModel):
     bus_id: int
-    bus_name: str
-    plate_number: str
+    bus_name: str = Field(min_length=1, max_length=50)
+    plate_number: str = Field(min_length=1, max_length=50)
     seat_count: int
 
 

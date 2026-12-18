@@ -7,7 +7,9 @@ authors = [
     { name = "Andi Zahiri", email = "zahiriandii@gmail.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "fastapi[standard]>=0.168.3",
+]
 
 [project.scripts]
 ai-learning = "ai_learning:main"
