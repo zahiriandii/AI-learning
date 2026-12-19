@@ -20,8 +20,7 @@ class BusCreateUpdateDTO(BaseModel):
     @field_validator("plate_number")
     @classmethod
     def convert_plate_to_uppercase(cls, value: str) -> str:
-        if value != value.upper():
-            return value.upper()
+        return value.upper()
 
 
 class BusResponseDTO(BaseModel):

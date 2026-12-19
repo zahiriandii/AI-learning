@@ -45,7 +45,7 @@ def get_bus_with_id(bus_id: int, service: BusServiceDep) -> BusResponseDTO:
     return service.get_by_id(bus_id)
 
 
-@app.post("/buses")
+@app.post("/buses", status_code=201)
 def create_bus(request: BusCreateUpdateDTO, service: BusServiceDep) -> BusResponseDTO:
     return service.create(request)
 
@@ -57,6 +57,6 @@ def update_bus(
     return service.update(bus_id, request)
 
 
-@app.delete("/buses/{bus_id}")
+@app.delete("/buses/{bus_id}", status_code=204)
 def delete_bus(bus_id: int, service: BusServiceDep) -> None:
     service.delete(bus_id)
