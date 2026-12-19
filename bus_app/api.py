@@ -2,15 +2,24 @@ from fastapi import FastAPI
 from bus_app.service import BusService
 from bus_app.repository import InMemoryBusRepository
 from bus_app.models import BusResponseDTO, BusCreateUpdateDTO, Bus
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Depends
 from fastapi.responses import JSONResponse
 
 from bus_app.models import BusNotFoundError
 
+from typing import Annotated
+
 
 app = FastAPI()
 
-service = BusService(InMemoryBusRepository())
+_repository = InMemoryBusRepository()
+
+
+def get_bus_service() -> BusService:
+    return BusService(_repository)
+
+
+BusServiceDep = Annotated[BusService, Depends(get_bus_service)]
 
 
 # exception handler
@@ -27,25 +36,27 @@ def hello() -> dict[str, str]:
 
 
 @app.get("/buses")
-def get_buses() -> list[BusResponseDTO]:
+def get_buses(service: BusServiceDep) -> list[BusResponseDTO]:
     return service.get_all()
 
 
 @app.get("/buses/{bus_id}")
-def get_bus_with_id(bus_id: int) -> BusResponseDTO:
+def get_bus_with_id(bus_id: int, service: BusServiceDep) -> BusResponseDTO:
     return service.get_by_id(bus_id)
 
 
 @app.post("/buses")
-def create_bus(request: BusCreateUpdateDTO) -> BusResponseDTO:
+def create_bus(request: BusCreateUpdateDTO, service: BusServiceDep) -> BusResponseDTO:
     return service.create(request)
 
 
 @app.put("/buses/{bus_id}")
-def update_bus(bus_id: int, request: BusCreateUpdateDTO) -> BusResponseDTO:
+def update_bus(
+    bus_id: int, request: BusCreateUpdateDTO, service: BusServiceDep
+) -> BusResponseDTO:
     return service.update(bus_id, request)
 
 
 @app.delete("/buses/{bus_id}")
-def delete_bus(bus_id: int) -> None:
+def delete_bus(bus_id: int, service: BusServiceDep) -> None:
     service.delete(bus_id)

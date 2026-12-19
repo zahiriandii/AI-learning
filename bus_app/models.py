@@ -1,5 +1,5 @@
 from dataclasses import dataclass, field
-from pydantic import BaseModel, Field, ConfigDict
+from pydantic import BaseModel, Field, ConfigDict, field_validator
 
 
 @dataclass
@@ -15,6 +15,13 @@ class BusCreateUpdateDTO(BaseModel):
 
     bus_name: str = Field(min_length=1, max_length=50)
     plate_number: str = Field(min_length=1, max_length=50)
+
+    # field validator to change the plate number to uppecase
+    @field_validator("plate_number")
+    @classmethod
+    def convert_plate_to_uppercase(cls, value: str) -> str:
+        if value != value.upper():
+            return value.upper()
 
 
 class BusResponseDTO(BaseModel):
