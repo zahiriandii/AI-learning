@@ -1,5 +1,5 @@
 from dataclasses import dataclass, field
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ConfigDict
 
 
 @dataclass
@@ -11,6 +11,8 @@ class Bus:
 
 
 class BusCreateUpdateDTO(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
     bus_name: str = Field(min_length=1, max_length=50)
     plate_number: str = Field(min_length=1, max_length=50)
 

@@ -2,10 +2,23 @@ from fastapi import FastAPI
 from bus_app.service import BusService
 from bus_app.repository import InMemoryBusRepository
 from bus_app.models import BusResponseDTO, BusCreateUpdateDTO, Bus
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
+
+from bus_app.models import BusNotFoundError
+
 
 app = FastAPI()
 
 service = BusService(InMemoryBusRepository())
+
+
+# exception handler
+@app.exception_handler(BusNotFoundError)
+async def bus_not_found_handler(
+    request: Request, exc: BusNotFoundError
+) -> JSONResponse:
+    return JSONResponse(status_code=404, content={"detail": str(exc)})
 
 
 @app.get("/hello")
